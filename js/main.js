@@ -1,6 +1,6 @@
-import { generatePhotos } from './mock-generators.js';
-import { renderPictures } from './render-miniaturs.js';
-import { gallery } from './photo-viewer.js';
+import { generatePhotos } from './mock-generators';
+import { renderPictures } from './render-miniaturs';
+import { gallery } from './photo-viewer';
 
 const photos = generatePhotos();
 renderPictures(photos);

@@ -1,4 +1,4 @@
-import { createIdGenerator } from './utils.js';
+import { createIdGenerator } from './utils';
 
 const templatePicture = document.querySelector('#picture').content.querySelector('.picture');
 const picturesContainer = document.querySelector('.pictures');
