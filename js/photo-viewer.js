@@ -1,13 +1,13 @@
 const COMMENTS_STEP = 5;
 
-const picturesConteiner = document.querySelector('.pictures');
+const picturesContainer = document.querySelector('.pictures');
 const bigPictureModal = document.querySelector('.big-picture');
 const bigPictureImg = bigPictureModal.querySelector('.big-picture__img img');
 const likesCount = bigPictureModal.querySelector('.likes-count');
 const socialCaption = bigPictureModal.querySelector('.social__caption');
 const cancelButton = bigPictureModal.querySelector('.big-picture__cancel');
 
-const commentsConteiner = bigPictureModal.querySelector('.social__comments');
+const commentsContainer = bigPictureModal.querySelector('.social__comments');
 const commentShownCount = bigPictureModal.querySelector('.social__comment-shown-count');
 const commentTotalCount = bigPictureModal.querySelector('.social__comment-total-count');
 const commentLoadButton = bigPictureModal.querySelector('.social__comments-loader');
@@ -52,14 +52,14 @@ const createComment = (comment) => {
 
   newComment.appendChild(commentImg);
   newComment.appendChild(commentText);
-  commentsConteiner.appendChild(newComment);
+  commentsContainer.appendChild(newComment);
 };
 
 //загружаем кооменты из массива и тутже с помощью createComment создаём эти комменты по до 5 штук за раз, пока в массиве ещё существуют несозданные комменты
 const loadComments = () => {
-  const numberOfcommentInStart = shownCommentCounter;
+  const numberOfCommentInStart = shownCommentCounter;
   //пока i меньше пяти и комментарий с индексом i существует, создаем комменты
-  for (let i = shownCommentCounter; i < COMMENTS_STEP + numberOfcommentInStart && currentComments[i]; i++) {
+  for (let i = shownCommentCounter; i < COMMENTS_STEP + numberOfCommentInStart && currentComments[i]; i++) {
     createComment(currentComments[i]);
     shownCommentCounter++;
   }
@@ -82,7 +82,7 @@ const showComments = (allComments) => {
   commentLoadButton.classList.remove('hidden');
   commentTotalCount.textContent = numberOfComments;
   shownCommentCounter = 0;
-  commentsConteiner.replaceChildren();
+  commentsContainer.replaceChildren();
   currentComments = allComments;
 
   loadComments();
@@ -117,7 +117,7 @@ const onPictureClick = (evt) => {
 
 const gallery = (photos) => {
   allPhotos = photos;
-  picturesConteiner.addEventListener('click', onPictureClick);
+  picturesContainer.addEventListener('click', onPictureClick);
 };
 
 export { gallery };
