@@ -1,26 +1,21 @@
-import { createIdGenerator } from './utils.js';
-
-const templatePicture = document.querySelector('#picture').content.querySelector('.picture');
-const picturesContainer = document.querySelector('.pictures');
-const picturesSave = document.createDocumentFragment();
-
-const generatePhotoId = createIdGenerator();
+const templatePictureElement = document.querySelector('#picture').content.querySelector('.picture');
+const picturesContainerElement = document.querySelector('.pictures');
+const picturesSaveElement = document.createDocumentFragment();
 
 const renderPictures = (incommingPhotos) => {
-  incommingPhotos.forEach(({ url, description, likes, comments }) => {
-    const newPhotoElement = templatePicture.cloneNode(true);
-    const photoImg = newPhotoElement.querySelector('.picture__img');
+  incommingPhotos.forEach(({ url, description, likes, comments, id }) => {
+    const newPhotoElement = templatePictureElement.cloneNode(true);
+    const photoImgElement = newPhotoElement.querySelector('.picture__img');
 
-    photoImg.src = url;
-    photoImg.alt = description;
+    photoImgElement.src = url;
+    photoImgElement.alt = description;
     newPhotoElement.querySelector('.picture__comments').textContent = comments.length;
     newPhotoElement.querySelector('.picture__likes').textContent = likes;
-    //присваиваю миниатюре photoElementId, что бы при отрисовке полного изображения брать данные из массива по номеру id
-    newPhotoElement.dataset.photoElementId = generatePhotoId() - 1;
-
-    picturesSave.append(newPhotoElement);
+    //присваиваю миниатюре photoElementId с нуля, что бы при отрисовке полного изображения брать данные из массива по номеру id
+    newPhotoElement.dataset.photoElementId = id - 1;
+    picturesSaveElement.append(newPhotoElement);
   });
-  picturesContainer.append(picturesSave);
+  picturesContainerElement.append(picturesSaveElement);
 };
 
 export {

@@ -1,16 +1,16 @@
 const COMMENTS_STEP = 5;
 
-const picturesContainer = document.querySelector('.pictures');
-const bigPictureModal = document.querySelector('.big-picture');
-const bigPictureImg = bigPictureModal.querySelector('.big-picture__img img');
-const likesCount = bigPictureModal.querySelector('.likes-count');
-const socialCaption = bigPictureModal.querySelector('.social__caption');
-const cancelButton = bigPictureModal.querySelector('.big-picture__cancel');
+const picturesContainerElement = document.querySelector('.pictures');
+const bigPictureModalElement = document.querySelector('.big-picture');
+const bigPictureImgElement = bigPictureModalElement.querySelector('.big-picture__img img');
+const likesCountElement = bigPictureModalElement.querySelector('.likes-count');
+const socialCaptionElement = bigPictureModalElement.querySelector('.social__caption');
+const cancelButtonElement = bigPictureModalElement.querySelector('.big-picture__cancel');
 
-const commentsContainer = bigPictureModal.querySelector('.social__comments');
-const commentShownCount = bigPictureModal.querySelector('.social__comment-shown-count');
-const commentTotalCount = bigPictureModal.querySelector('.social__comment-total-count');
-const commentLoadButton = bigPictureModal.querySelector('.social__comments-loader');
+const commentsContainer = bigPictureModalElement.querySelector('.social__comments');
+const commentShownCount = bigPictureModalElement.querySelector('.social__comment-shown-count');
+const commentTotalCount = bigPictureModalElement.querySelector('.social__comment-total-count');
+const commentLoadButton = bigPictureModalElement.querySelector('.social__comments-loader');
 
 let shownCommentCounter = 0;
 
@@ -18,10 +18,10 @@ let allPhotos = [];
 let currentComments = [];
 
 const closeModal = () => {
-  bigPictureModal.classList.add('hidden');
+  bigPictureModalElement.classList.add('hidden');
   document.body.classList.remove('modal-open');
   document.removeEventListener('keydown', onDocumentKeydown);
-  cancelButton.removeEventListener('click', onCloseButtonClick);
+  cancelButtonElement.removeEventListener('click', onCloseButtonClick);
   //commentLoadButton.removeEventListener('click', onLoadMoreComments);
 };
 
@@ -94,22 +94,23 @@ const onPictureClick = (evt) => {
   if (pictureElement) {
     evt.preventDefault();
     const pictureId = Number(pictureElement.dataset.photoElementId);
+    //window.console.log(pictureElement);
     const { url, likes, comments, description } = allPhotos[pictureId];
 
     //Отрисовка картинки, количества лайков, описания в модльном окне
-    bigPictureImg.src = url;
-    likesCount.textContent = likes;
-    socialCaption.textContent = description;
+    bigPictureImgElement.src = url;
+    likesCountElement.textContent = likes;
+    socialCaptionElement.textContent = description;
 
     //Отрисовка первых комментов
     showComments(comments);
 
     //навешиваем обработчики на кнопку закрыть и кнопку экскейп; на кнопку загрузки комментариев "Загрузить ещё"
-    cancelButton.addEventListener('click', onCloseButtonClick);
+    cancelButtonElement.addEventListener('click', onCloseButtonClick);
     document.addEventListener('keydown', onDocumentKeydown);
     commentLoadButton.addEventListener('click', onLoadMoreComments);
 
-    bigPictureModal.classList.remove('hidden');
+    bigPictureModalElement.classList.remove('hidden');
     document.body.classList.add('modal-open');
   }
 };
@@ -117,7 +118,7 @@ const onPictureClick = (evt) => {
 
 const gallery = (photos) => {
   allPhotos = photos;
-  picturesContainer.addEventListener('click', onPictureClick);
+  picturesContainerElement.addEventListener('click', onPictureClick);
 };
 
 export { gallery };

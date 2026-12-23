@@ -5,7 +5,7 @@ const VALID_SYMBOLS = /^#[a-zа-яё0-9]{1,19}$/i;
 const ErrorText = {
   INVALID_COUNT: `Максимум ${MAX_HASHTAG_COUNT} хэштегов`,
   NOT_UNIQUE: 'Хэштеги должны быть уникальными',
-  INVALID_PATTERN: 'Неправильный хэштег',
+  INVALID_PATTERN: 'Неверный формат хэштега. Максимальная длина 25 сиволов. Пример правильного: #food25',
   INVALID_COMMENT: `Длина комментария не может составлять больше ${MAX_COMMENT_LENGTH} символов`,
 };
 
@@ -50,34 +50,39 @@ const isTextFieldFocused = () =>
   document.activeElement === commentFieldElement;
 
 //Снимает обработчики событий, скрывает модалку, сбрасывает поля формы
-function onCloseModal() {
+const closeModal = () => {
   overlayElement.classList.add('hidden');
   bodyElement.classList.remove('modal-open');
   document.removeEventListener('keydown', onDocumentKeydown);
-  closeButtonElement.removeEventListener('click', onCloseModal);
+  closeButtonElement.removeEventListener('click', onCloseButton);
   formElement.reset();
   pristine.reset();
+};
+
+function onCloseButton() {
+  closeModal();
 }
 
-//нужно эскейп добвить
+
+//закрыть модалку при нажатии кнопки эскейп
 function onDocumentKeydown(evt) {
   if (evt.key === 'Escape' && !isTextFieldFocused()) {
     evt.preventDefault();
-    onCloseModal();
+    closeModal();
   }
 }
 
 //Делает видимым модальное окно и навешивает обработчики событий
-function onOpenModal() {
+function onUploadImage() {
   overlayElement.classList.remove('hidden');
   bodyElement.classList.add('modal-open');
 
-  closeButtonElement.addEventListener('click', onCloseModal);
+  closeButtonElement.addEventListener('click', onCloseButton);
   document.addEventListener('keydown', onDocumentKeydown);
 }
 
 const uploadPhoto = () => {
-  uploadImageElement.addEventListener('change', onOpenModal);
+  uploadImageElement.addEventListener('change', onUploadImage);
   formElement.addEventListener('submit', (evt) => {
     const isValid = pristine.validate();
     if (!isValid) {
