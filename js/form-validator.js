@@ -1,3 +1,6 @@
+import { resetScale } from './scale-photo.js';
+import { resetEffects } from './effect-photo.js';
+
 const MAX_HASHTAG_COUNT = 5;
 const MAX_COMMENT_LENGTH = 140;
 const VALID_SYMBOLS = /^#[a-zа-яё0-9]{1,19}$/i;
@@ -57,12 +60,13 @@ const closeModal = () => {
   closeButtonElement.removeEventListener('click', onCloseButton);
   formElement.reset();
   pristine.reset();
+  resetScale();
+  resetEffects();
 };
 
 function onCloseButton() {
   closeModal();
 }
-
 
 //закрыть модалку при нажатии кнопки эскейп
 function onDocumentKeydown(evt) {
