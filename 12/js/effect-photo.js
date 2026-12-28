@@ -60,12 +60,8 @@ const imagePreviewElement = document.querySelector('.img-upload__preview img');
 
 const isDefault = () => chosenEffect === DEFAULT_EFFECT;
 
-const showSlider = () => {
-  effectLevelContainerElement.classList.remove('hidden');
-};
-
-const hideSlider = () => {
-  effectLevelContainerElement.classList.add('hidden');
+const toggleSlider = () => {
+  effectLevelContainerElement.classList.toggle('hidden', isDefault());
 };
 
 const updateSlider = () => {
@@ -78,11 +74,7 @@ const updateSlider = () => {
     start: chosenEffect.max,
   });
 
-  if (isDefault()) {
-    hideSlider();
-  } else {
-    showSlider();
-  }
+  toggleSlider();
 };
 
 const onEffectsListChange = (evt) => {
@@ -125,7 +117,7 @@ const initEffects = () => {
     },
   });
 
-  hideSlider();
+  toggleSlider();
 
   effectsListElement.addEventListener('change', onEffectsListChange);
   sliderElement.noUiSlider.on('update', onSliderUpdate);
