@@ -94,7 +94,6 @@ const onPictureClick = (evt) => {
   if (pictureElement) {
     evt.preventDefault();
     const pictureId = Number(pictureElement.dataset.photoElementId);
-    //window.console.log(pictureElement);
     const { url, likes, comments, description } = allPhotos[pictureId];
 
     //Отрисовка картинки, количества лайков, описания в модльном окне

@@ -1,3 +1,6 @@
+import { resetScale } from './scale-photo.js';
+import { resetEffects } from './effect-photo.js';
+
 const MAX_HASHTAG_COUNT = 5;
 const MAX_COMMENT_LENGTH = 140;
 const VALID_SYMBOLS = /^#[a-zа-яё0-9]{1,19}$/i;
@@ -5,7 +8,7 @@ const VALID_SYMBOLS = /^#[a-zа-яё0-9]{1,19}$/i;
 const ErrorText = {
   INVALID_COUNT: `Максимум ${MAX_HASHTAG_COUNT} хэштегов`,
   NOT_UNIQUE: 'Хэштеги должны быть уникальными',
-  INVALID_PATTERN: 'Неверный формат хэштега. Максимальная длина 25 сиволов. Пример правильного: #food25',
+  INVALID_PATTERN: 'Неверный формат хэштега. Максимальная длина 20 символов. Пример правильного: #food25',
   INVALID_COMMENT: `Длина комментария не может составлять больше ${MAX_COMMENT_LENGTH} символов`,
 };
 
@@ -54,15 +57,16 @@ const closeModal = () => {
   overlayElement.classList.add('hidden');
   bodyElement.classList.remove('modal-open');
   document.removeEventListener('keydown', onDocumentKeydown);
-  closeButtonElement.removeEventListener('click', onCloseButton);
+  closeButtonElement.removeEventListener('click', onCloseButtonClick);
   formElement.reset();
   pristine.reset();
+  resetScale();
+  resetEffects();
 };
 
-function onCloseButton() {
+function onCloseButtonClick() {
   closeModal();
 }
-
 
 //закрыть модалку при нажатии кнопки эскейп
 function onDocumentKeydown(evt) {
@@ -73,16 +77,16 @@ function onDocumentKeydown(evt) {
 }
 
 //Делает видимым модальное окно и навешивает обработчики событий
-function onUploadImage() {
+function onUploadImageChange() {
   overlayElement.classList.remove('hidden');
   bodyElement.classList.add('modal-open');
 
-  closeButtonElement.addEventListener('click', onCloseButton);
+  closeButtonElement.addEventListener('click', onCloseButtonClick);
   document.addEventListener('keydown', onDocumentKeydown);
 }
 
 const uploadPhoto = () => {
-  uploadImageElement.addEventListener('change', onUploadImage);
+  uploadImageElement.addEventListener('change', onUploadImageChange);
   formElement.addEventListener('submit', (evt) => {
     const isValid = pristine.validate();
     if (!isValid) {
